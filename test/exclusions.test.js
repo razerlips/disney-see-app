@@ -4,9 +4,9 @@ import { EXCLUDED, isExcluded, removeExcluded } from "../exclusions.js";
 
 const a = (id, nameEn, name, status = "OPERATING") => ({ id, nameEn, name, status });
 
-test("除外リストの件数（ランド 24・シー 18）", () => {
+test("除外リストの件数（ランド 24・シー 19）", () => {
   assert.equal(EXCLUDED.land.length, 24);
-  assert.equal(EXCLUDED.sea.length, 18);
+  assert.equal(EXCLUDED.sea.length, 19);
 });
 
 test("ID で除外できる（Queue-Times と ThemeParks.wiki の両方）", () => {
@@ -25,6 +25,16 @@ test("ID が違っても名前の表記揺れを吸収して除外できる", ()
 test("インディ・ジョーンズは一覧に出す（11 月下旬の再開に合わせて除外リストから外した）", () => {
   assert.ok(!isExcluded("sea", a("qt-8027", "Indiana Jones Adventure®: Temple of the Crystal Skull", "")));
   assert.ok(!isExcluded("sea", a("tpw-f66e072d-8bab-48e5-b8cf-6d1947bd291b", "x", "インディ・ジョーンズ・アドベンチャー：クリスタルスカルの魔宮")));
+});
+
+test("ピーターパンのネバーランドアドベンチャーを除外する（同じエリアのほかの施設は残す）", () => {
+  assert.ok(isExcluded("sea", a("qt-13561", "x", "x")));
+  assert.ok(isExcluded("sea", a("tpw-e8c15bc6-aaab-44ef-8285-1d92ebd2c47d", "x", "x")));
+  assert.ok(isExcluded("sea", a("mock", "Peter Pan’s Never Land Adventure", ""))); // 曲がった ’ でも一致
+  assert.ok(isExcluded("sea", a("mock", "", "ピーターパンのネバーランドアドベンチャー")));
+  assert.equal(isExcluded("sea", a("x", "Anna and Elsa's Frozen Journey", "アナとエルサのフローズンジャーニー")), false);
+  assert.equal(isExcluded("sea", a("x", "Fairy Tinker Bell's Busy Buggies", "フェアリー・ティンカーベルのビジーバギー")), false);
+  assert.equal(isExcluded("land", a("x", "Peter Pan's Flight", "ピーターパン空の旅")), false); // ランドの「空の旅」は別施設
 });
 
 test("似た名前の別施設は除外しない", () => {

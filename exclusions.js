@@ -67,6 +67,8 @@ const LIST = {
       qt: 8049,
       tpw: "44df35ec-28cb-4465-9ae1-95a4d6445a82",
     },
+    // 2026-11-28 追加（ID は Queue-Times／ThemeParks.wiki の実データで確認）。同じファンタジースプリングスのほかの施設は除外しない
+    { ja: "ピーターパンのネバーランドアドベンチャー", en: "Peter Pan's Never Land Adventure", qt: 13561, tpw: "e8c15bc6-aaab-44ef-8285-1d92ebd2c47d" },
   ],
 };
 
