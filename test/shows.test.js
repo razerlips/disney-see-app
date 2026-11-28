@@ -138,3 +138,14 @@ test("ショー一覧と公式スケジュールのリンク", () => {
   assert.deepEqual(c, [{ name: "Sky Full of Colors", nameEn: "Sky Full of Colors", officialId: "1" }]);
   assert.equal(officialScheduleUrl("2026-11-24"), "https://www.tokyodisneyresort.jp/tds/show.html#day=20261124");
 });
+
+test("12/23 の登録（公式サイトで確認した 7 ショー・17 回）が読める", async () => {
+  const r = await loadShows({ mock: true, date: "2026-12-23" });
+  const manual = r.shows.filter((s) => s.source === "manual");
+  assert.equal(manual.length, 7);
+  assert.equal(manual.flatMap((s) => s.times).length, 17);
+  assert.equal(manual[0].name, "スパークリング・ジュビリー・セレブレーション"); // 手入力でいちばん早い回
+  assert.deepEqual(manual[0].times.map((t) => t.start), ["10:35", "14:00"]);
+  // サンプルデータ（ThemeParks.wiki 形式）の同じショーとは重ならない（英語名で照合して手入力を優先）
+  assert.equal(r.shows.filter((s) => /ビリーヴ|クリスマス/.test(s.name)).every((s) => s.source === "manual"), true);
+});

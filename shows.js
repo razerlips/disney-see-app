@@ -25,6 +25,13 @@ const TIMEOUT_MS = 8000;
 const SHOW_NAMES = {
   "Believe! Sea of Dreams": "ビリーヴ！～シー・オブ・ドリームス～",
   "Duffy and Friends’ Wonderful Friendship": "ダッフィー＆フレンズのワンダフル・フレンドシップ",
+  // 2026-11-28 追加：利用者が公式サイトの 12/23 のショースケジュールで確認した名前
+  "Starbright Christmas": "スターブライト・クリスマス",
+  "Sparkling Jubilee Celebration": "スパークリング・ジュビリー・セレブレーション",
+  "Disney Christmas Greeting": "ディズニー・クリスマス・グリーティング",
+  "Special Image Projection: Sparkling Jubilee Night": "スパークリング・ジュビリー・ナイト",
+  "Dance the Globe!": "ダンス・ザ・グローブ！",
+  "Dreams Take Flight": "ドリームス・テイク・フライト",
 };
 const SHOW_INDEX = new Map(Object.entries(SHOW_NAMES).map(([en, ja]) => [normalizeName(en), ja]));
 // "(Tokyo DisneySea)" のような付け足しは表示しない
