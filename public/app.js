@@ -27,9 +27,26 @@ function save(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // 保存できなくてもアプリは使えるので何もしない
+    // 保存できなくてもアプリは使えるので、画面上部のお知らせ（下の checkStorage）で知らせるだけ
   }
 }
+
+// ブラウザに保存できるかを最初に一度だけ確かめる。
+// Safari の「すべての Cookie をブロック」やプライベートブラウズでは保存が黙って失敗し、
+// 並び順・お気に入り・入力したショー時間が、ページを読み込み直すと元に戻ってしまうので、そのときはお知らせを出す
+function checkStorage() {
+  try {
+    const key = "__storage_check__";
+    localStorage.setItem(key, "1");
+    const ok = localStorage.getItem(key) === "1";
+    localStorage.removeItem(key);
+    if (ok) return;
+  } catch {
+    // 下でお知らせを出す
+  }
+  document.querySelector("#storage-warning").hidden = false;
+}
+checkStorage();
 
 const state = {
   view: loadSaved("view", "shows"), // "shows"（ショー） / "waits"（待ち時間）

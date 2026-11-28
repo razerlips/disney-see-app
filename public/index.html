@@ -25,6 +25,12 @@
     </nav>
   </header>
 
+  <!-- ブラウザに保存できないときだけ出すお知らせ（app.js の checkStorage） -->
+  <p id="storage-warning" class="storage-warning" role="alert" hidden>
+    ⚠️ このブラウザには並び順・お気に入り・入力したショー時間を保存できません。ページを読み込み直すと元に戻ります。
+    iPhone は「設定」→「アプリ」→「Safari」で「すべての Cookie をブロック」をオフにし、プライベートブラウズ以外で開いてください。
+  </p>
+
   <!-- ショー時間（東京ディズニーシーの今日の分） -->
   <main id="view-shows" data-view="shows">
     <section class="next" id="next" aria-live="polite"></section>

@@ -253,3 +253,10 @@ button.primary {
 .entry-list .link { border: 0; background: none; padding: 0; color: var(--accent); font-weight: 700; text-align: left; }
 .entry-list li > span { grid-column: 1; font-size: 0.85rem; }
 .entry-list .del { grid-column: 2; grid-row: 1 / span 2; border: 0; background: none; padding: 6px; font-size: 1.1rem; }
+
+/* 保存できないときのお知らせ */
+.storage-warning {
+  max-width: 640px; margin: 12px auto 0; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; line-height: 1.5;
+  color: var(--soon); background: var(--soon-bg); border: 1px solid var(--soon);
+}
+@media (max-width: 672px) { .storage-warning { margin-left: 16px; margin-right: 16px; } }
